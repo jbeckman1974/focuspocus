@@ -5,7 +5,7 @@ FROM scratch AS archive-arm64
 ADD --checksum=sha256:55c00325f7c1fddf325dfc621aabdfbbac4dc54adda224af88ec411dc12db239 https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.13.18%2B20261110-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz /python.tgz
 
 FROM archive-${TARGETARCH} AS archive
-FROM node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS extract
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS extract
 COPY --from=archive /python.tgz /tmp/python.tgz
 RUN mkdir -p /opt/python && tar -xzf /tmp/python.tgz --strip-components=1 -C /opt/python
 
